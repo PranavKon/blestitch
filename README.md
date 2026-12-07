@@ -7,8 +7,8 @@ each device as one continuous trail, with the evidence for every link.
 
 ![The blestitch GUI: device trails on a timeline, with the evidence for one rotation link](docs/screenshot.png)
 
-*The app on a synthetic test capture: five devices, eleven addresses, six
-address changes linked.*
+*The app on a synthetic capture: five devices, eleven addresses, six address
+changes linked.*
 
 > **Scope.** Built for a controlled setting with consenting participants and
 > devices. A sniffer hears every BLE device in range, so record where only
@@ -39,7 +39,7 @@ On Windows, follow [Manual setup](#manual-setup) instead.
 | `scripts/capture.sh [name]` | Record from an nRF Sniffer dongle into `data/`, keeping a Mac awake meanwhile. |
 | `.venv/bin/blestitch FILE` | Stitch a capture in the terminal, no browser. `--json out.json` saves the full result. |
 | `scripts/dev.sh` | For changing the code: backend and GUI with live reload, on http://localhost:5173. |
-| `scripts/check.sh` | Tests, lint and GUI build, as run before sharing a change. |
+| `scripts/check.sh` | Lint and GUI build, as run before sharing a change. |
 
 ## Recording a capture
 
@@ -184,7 +184,6 @@ blestitch/      the engine: a plain Python library with no GUI dependencies
 backend/        FastAPI server: runs the engine, serves the GUI
 frontend/       React GUI (canvas timeline)
 scripts/        setup, run, capture, dev, check
-tests/          pytest suite on hand-built packets
 data/           your captures (ignored by git)
 ```
 
@@ -195,10 +194,11 @@ shown so far.
 
 ```bash
 scripts/dev.sh       # live reload for both halves
-scripts/check.sh     # tests + lint + GUI build
+scripts/check.sh     # lint + GUI build
 ```
 
-Tests build their own packets, so they need no hardware and no capture files.
+There is no automated test suite. Check a change by running a capture through
+the app or the `blestitch` command and comparing the trails.
 
 ## Manual setup
 

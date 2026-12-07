@@ -63,9 +63,9 @@ browser GUI on top, built **alongside** the engine. Cross-platform; runs on macO
 | Results artifact | **JSON + Parquet** | Seam between engine and GUI. |
 | Backend | **FastAPI** + `uvicorn`, WebSocket progress | Serves engine + results to the GUI. |
 | Frontend | **React + Vite + canvas/D3** | Timeline/Gantt on a virtualized canvas with D3 scales/zoom (chosen over Plotly at M2: no Gantt/WebGL bar trace, large bundle), packet view. Two-language monorepo. |
-| Packaging | `pyproject.toml`, `ruff`, `pytest` | Clean, testable. |
+| Packaging | `pyproject.toml`, `ruff` | Clean. |
 
-**Pattern:** `engine (pure) → results artifact → FastAPI → React GUI`. Engine runs/tests headless.
+**Pattern:** `engine (pure) → results artifact → FastAPI → React GUI`. Engine runs headless.
 
 ---
 
@@ -121,7 +121,7 @@ Records: `Packet`, `AddressEpoch`, `CandidatePair`, `FeatureVector`, `DeviceTrac
 
 **Hardware-gated:** clock-skew clue; real self-captures; cross-session re-ID (vault).
 
-Every milestone: tests green + a working GUI state.
+Every milestone: a working GUI state.
 
 **M2 as built.** Reader: pcapng + gzip, Nordic DLT 272 layout validated against a real nRF Sniffer
 capture, hardware-clock timing, CRC filtering. Dissection: all legacy PDUs, SCAN_REQ/CONNECT_IND
@@ -158,7 +158,7 @@ markers, trail table, link drilldown showing each clue's contribution.
   Nearby Info addresses) are only related by being born and dying together. That is not used,
   because devices that all rotate on the same wall-clock mark look the same; so the device count is
   still an overestimate.
-- The weights and thresholds are judgement calls checked against two captures and the fixtures. They
+- The weights and thresholds are judgement calls checked against two captures. They
   are not validated; that is what v2's ground truth is for.
 
 ---

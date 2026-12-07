@@ -15,9 +15,8 @@ from blestitch.features.counters import continues
 from blestitch.features.summary import EpochFeatures
 from blestitch.features.tokens import Token, describe_token, token_strength
 
-# Evidence shape parameters. These are judgement calls, tuned against the
-# rotation fixture and a real household capture; M4 exposes the important
-# ones as run controls.
+# Evidence shape parameters. These are judgement calls, tuned against real
+# household captures; M4 exposes the important ones as run controls.
 _MIN_TIMING_SCALE_US = 2_000_000
 _CADENCE_ZERO_AT = 0.025      # relative interval difference giving no evidence
 _RSSI_ZERO_AT_DB = 8.0        # seam RSSI jump giving no evidence

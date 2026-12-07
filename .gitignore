@@ -7,7 +7,6 @@ build/
 dist/
 .venv/
 venv/
-.pytest_cache/
 .ruff_cache/
 
 # Node / frontend
