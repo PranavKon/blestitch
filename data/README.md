@@ -1,8 +1,7 @@
 # data/
 
-Local captures live here and are **never committed** (everything in this
-directory except this file is git-ignored).
+Your captures live here and are **never committed**: everything in this
+directory except this file is ignored by git. Captures contain real device
+addresses and sometimes names.
 
-- `python scripts/fetch_samples.py` downloads a few public BLE sniffer
-  captures used to validate the reader and dissector against real data.
-- Put your own nRF Sniffer captures here too.
+`scripts/capture.sh` writes its recordings here.

@@ -25,9 +25,8 @@ scripts/setup.sh     # once: installs everything and builds the GUI
 scripts/run.sh       # starts the app and opens http://localhost:8000
 ```
 
-Drop a `.pcapng` capture onto the page. No capture yet? Fetch public samples
-with `.venv/bin/python scripts/fetch_samples.py` and use
-`data/nrf_sniffer_sterzo.pcapng`.
+Drop a `.pcap` or `.pcapng` capture onto the page. To make one, see
+[Recording a capture](#recording-a-capture).
 
 On Windows, follow [Manual setup](#manual-setup) instead.
 
@@ -41,7 +40,6 @@ On Windows, follow [Manual setup](#manual-setup) instead.
 | `.venv/bin/blestitch FILE` | Stitch a capture in the terminal, no browser. `--json out.json` saves the full result. |
 | `scripts/dev.sh` | For changing the code: backend and GUI with live reload, on http://localhost:5173. |
 | `scripts/check.sh` | Tests, lint and GUI build, as run before sharing a change. |
-| `scripts/fetch_samples.py` | Download public sample captures into `data/`. |
 
 ## Recording a capture
 
@@ -106,13 +104,16 @@ addresses and sometimes names, so they are never committed.
 In the terminal:
 
 ```console
-$ .venv/bin/blestitch data/nrf_sniffer_sterzo.pcapng
-nrf_sniffer_sterzo.pcapng: 7.6 s, 1,305 records, NORDIC_BLE (272)
-Not used: 7 failed CRC, 662 connection-data
-1 device (estimated) · 1 trail · 1 address epoch · 0 rotations linked
+$ .venv/bin/blestitch data/my-capture.pcapng
+my-capture.pcapng: 12 min 0 s, 35,077 records, NORDIC_BLE (272)
+5 devices (estimated) · 5 trails · 11 address epochs · 6 rotations linked
 
-TRAIL  TYPE    ADDRS  FIRST SEEN  SPAN   PACKETS  WEAKEST LINK  IDENTITY
-D1     static      1  +0:00       7.6 s      573  -             “STERZO”
+TRAIL  TYPE    ADDRS  FIRST SEEN  SPAN         PACKETS  WEAKEST LINK  IDENTITY
+D1     static      2  +0:00       11 min 58 s      767  0.87          Apple · Find My
+D2     public      1  +0:00       12 min 0 s     1,516  -             Eddystone-EID
+D3     RPA         4  +0:01       11 min 59 s    8,217  0.98          Apple · Handoff, Nearby Info
+D4     RPA         3  +0:01       11 min 59 s    7,015  0.99          Apple · Handoff, Nearby Info
+D5     static      1  +0:05       11 min 15 s   15,537  -             “Band-42”
 ```
 
 ## How far to trust it
@@ -182,7 +183,7 @@ blestitch/      the engine: a plain Python library with no GUI dependencies
   cli.py        the `blestitch` command
 backend/        FastAPI server: runs the engine, serves the GUI
 frontend/       React GUI (canvas timeline)
-scripts/        setup, run, capture, dev, check, sample download
+scripts/        setup, run, capture, dev, check
 tests/          pytest suite on hand-built packets
 data/           your captures (ignored by git)
 ```
@@ -197,9 +198,7 @@ scripts/dev.sh       # live reload for both halves
 scripts/check.sh     # tests + lint + GUI build
 ```
 
-Tests build their own packets, so they need no hardware. A few extra tests
-run against public sample captures and skip unless you have fetched them with
-`scripts/fetch_samples.py`.
+Tests build their own packets, so they need no hardware and no capture files.
 
 ## Manual setup
 
