@@ -23,6 +23,15 @@ if [ -z "${PORT:-}" ]; then
   shopt -s nullglob
   ports=(/dev/tty.usbmodem* /dev/ttyACM*)
   shopt -u nullglob
+  # On macOS an nRF52840 dongle running the sniffer shows up as two ports
+  # whose names differ only in the last digit, 1 and 3. The sniffer is the
+  # one ending in 3.
+  if [ "${#ports[@]}" -eq 2 ] &&
+     [[ "${ports[0]}" == /dev/tty.usbmodem*1 ]] &&
+     [ "${ports[0]%1}3" = "${ports[1]}" ]; then
+    echo "==> The dongle has two ports; using ${ports[1]} (set PORT=${ports[0]} to use the other)"
+    ports=("${ports[1]}")
+  fi
   case "${#ports[@]}" in
     0) fail "no sniffer found. Plug in the dongle, or set PORT=/dev/... yourself." ;;
     1) PORT="${ports[0]}" ;;
